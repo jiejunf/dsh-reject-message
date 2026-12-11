@@ -1,6 +1,6 @@
 {
   "name": "dsh-reject-message",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Take over the native DSH approval window and plan review card so a reject can carry a description the model will see.",
   "license": "MIT",
   "type": "module",
@@ -53,12 +53,12 @@
     "@deepseek-ai/schemastery": "^3.18.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.0-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.2.0-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-typert-registry": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/cordis": "~4.2.0-alpha.4",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-typert-registry": ">=0.2.0-rc.1 <0.4.0",
     "react": "^18.0.0 || ^19.0.0"
   },
   "peerDependenciesMeta": {
@@ -85,12 +85,13 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.0.2",
-    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.0-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.2.0-rc.1 <0.3.0",
-    "@deepseek-ai/dsh-typert-registry": ">=0.2.0-rc.1 <0.3.0",
+    "@deepseek-ai/cordis": "~4.2.0-alpha.4",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.3.0-alpha.1",
+    "@deepseek-ai/dsh-error": "^0.3.0-alpha.1",
+    "@deepseek-ai/dsh-llm": "^0.3.0-alpha.1",
+    "@deepseek-ai/dsh-tools": "^0.3.0-alpha.1",
+    "@deepseek-ai/dsh-typert-protocol": "^0.3.0-alpha.1",
+    "@deepseek-ai/dsh-typert-registry": "^0.3.0-alpha.1",
     "@types/node": "^22.19.0",
     "@types/react": "^18.3.1",
     "react": "^18.3.1",

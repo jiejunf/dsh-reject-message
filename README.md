@@ -4,7 +4,7 @@ DeepSeek Harness Web 插件: 接管原生提权窗口, 并在原生 plan 审查�
 
 > **本仓库是 `jiejunf/dsh-reject-message` fork（以 git submodule 形式放在 `jiejunf/dsh-plugins` 的
 > `plugins/dsh-reject-message`）。** 相对上游 `azazo1/dsh-reject-message@e059404` 加了三处
-> “复核原因回传”，版本号 `0.2.0`：
+> “复核原因回传”，版本号 `0.2.1`：
 >
 > 1. **ask 路径预填**：审批的审计原因形如 `Auto review denied tool "<name>": <reason>` 时，
 >    进入拒绝窗口会把 `<reason>` 预填进描述框（可修改、可清空；清空即普通拒绝）。用户确认后
@@ -69,7 +69,9 @@ dsh plugin --profile web add "link:$(pwd)"
 
 桌面端装进 `desktop` profile. 它由 Electron 应用独占管理, `dsh plugin` 会拒绝 `--profile desktop`, 所以要用应用内的插件管理器: 在插件页的安装入口填上面命令里对应的包名或本地目录. 装上后重启应用, 窗口刷新一次.
 
-引擎版本线要求 `@deepseek-ai/dsh-*` 不低于 `0.2.0-rc.1`, 且仍在 `0.2.x` 上 (peerDependencies 与 devDependencies 都写作 `>=0.2.0-rc.1 <0.3.0`). 更早的引擎线装不上这个版本.
+引擎版本线要求 `@deepseek-ai/dsh-*` 不低于 `0.2.0-rc.1`, 且仍在 `0.4` 之前 (`peerDependencies` 写作 `>=0.2.0-rc.1 <0.4.0`). 开发依赖跟随当时验证过的线: `0.3.0-alpha.1` 起 `@deepseek-ai/cordis` 要求 `~4.2.0-alpha.4`, 并新增 `@deepseek-ai/dsh-error` 作为 `dsh-typert-protocol` 的 peer, 两者都写进 `devDependencies`. 更早的引擎线装不上这个版本.
+
+`node_modules` 是**运行时必需**的, 不要删. 构建产物把 `@deepseek-ai/schemastery`、`@deepseek-ai/dsh-llm`、`@deepseek-ai/dsh-typert-protocol` 保留为外部依赖, `link:` 安装时 Host 按插件真实路径解析 (Node 默认解析 symlink), 删掉后下一次重启或重载插件页会 `ERR_MODULE_NOT_FOUND`. 需要重置时重新 `pnpm install`.
 
 web 与 desktop 两个 profile 跑的是同一套 Web 应用, 桌面端只是多起一个 Host 子进程并给 `<html>` 打上平台标记, 所以同一份包在两边通用, 不需要分别构建.
 
