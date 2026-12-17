@@ -2,9 +2,10 @@
 
 DeepSeek Harness Web 插件: 接管原生提权窗口, 并在原生 plan 审查卡上补一个拒绝入口. 拒绝时可以填写描述, 模型会看到这段话.
 
-> **本仓库是 `jiejunf/dsh-reject-message` fork（以 git submodule 形式放在 `jiejunf/dsh-plugins` 的
-> `plugins/dsh-reject-message`）。** 相对上游 `azazo1/dsh-reject-message@e059404` 加了三处
-> “复核原因回传”，版本号 `0.2.1`：
+> **本仓库是 `jiejunf/dsh-reject-message` fork。** 相对上游 `azazo1/dsh-reject-message@e059404` 加了三处
+> “复核原因回传”。`0.2.2` 起运行期 `@deepseek-ai/schemastery` 改为 `peerDependencies`，由 DSH
+> 运行时提供；`lib/` 已入库，安装和运行不需要插件的 `node_modules`，只有改 `src/` 时才需要
+> `pnpm install && pnpm run check`。版本号 `0.2.2`：
 >
 > 1. **ask 路径预填**：审批的审计原因形如 `Auto review denied tool "<name>": <reason>` 时，
 >    进入拒绝窗口会把 `<reason>` 预填进描述框（可修改、可清空；清空即普通拒绝）。用户确认后
@@ -30,7 +31,7 @@ DeepSeek Harness Web 插件: 接管原生提权窗口, 并在原生 plan 审查�
 > ```
 >
 > 与上游同步：本仓库 `origin` 指向 fork；`git remote add upstream https://github.com/azazo1/dsh-reject-message.git`
-> 后 `git fetch upstream && git merge upstream/main`，再 `pnpm install && pnpm run check`。
+> 后 `git fetch upstream && git merge upstream/main`，改 TS 源码时再 `pnpm install && pnpm run check`。
 
 原生审批点 "拒绝" 只会回一条固定的 `rejected`, 模型不知道为什么被拒. 本插件用同一张提权卡片接住这次询问, 点拒绝后切到同款拒绝窗口, 描述可选; 留空则不追加描述, 只受下面那条尾句改写影响.
 
@@ -89,8 +90,7 @@ web 与 desktop 两个 profile 跑的是同一套 Web 应用, 桌面端只是多
 
 Plugins 详情页读 `locale/*.json` 里的 `meta.detail`，展示 `docs/preview.svg`：原生审批卡 →
 描述框已预填 auto-review 原因的拒绝窗口 → 模型侧收到的工具错误结果。SVG 既是图源也是产物，
-不再保留 HTML mock / PNG；约定与校验命令见 `jiejunf/dsh-plugins` 仓库的
-`tools/plugin-preview/README.md`。
+不再保留 HTML mock / PNG。
 
 ## 实现
 
