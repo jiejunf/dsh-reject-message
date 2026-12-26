@@ -2,9 +2,10 @@
  * Host / Client 共用的包名, 拒绝描述契约和 Remote 描述符.
  * codec 只依赖 schema.parse, 不引入 zod, 避免 Client bundle 打进额外运行时.
  */
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+// DSH 0.4.0-alpha.3+ merges the LLM map entries into this subpath.
+import type { ContextFormed } from '@deepseek-ai/dsh-llm/types'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@deepseek-ai/dsh-llm/types' {
   interface MessageSourceMap {
     'dsh-reject-message': { kind: 'dsh-reject-message' } & ContextFormed
   }

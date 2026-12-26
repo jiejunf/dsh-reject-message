@@ -70,7 +70,7 @@ dsh plugin --profile web add "link:$(pwd)"
 
 桌面端装进 `desktop` profile. 它由 Electron 应用独占管理, `dsh plugin` 会拒绝 `--profile desktop`, 所以要用应用内的插件管理器: 在插件页的安装入口填上面命令里对应的包名或本地目录. 装上后重启应用, 窗口刷新一次.
 
-引擎版本线要求 `@deepseek-ai/dsh-*` 不低于 `0.2.0-rc.1`, 且仍在 `0.4` 之前 (`peerDependencies` 写作 `>=0.2.0-rc.1 <0.4.0`; DSH 按 `includePrerelease` 匹配, 0.4.0-alpha.2 满足该范围). 开发依赖跟随**当时验证过的线**: 目前钉在 `0.4.0-alpha.2` 与 `@deepseek-ai/cordis ~4.2.2-alpha.4` (`@deepseek-ai/dsh-error` 是 `dsh-typert-protocol` 的 peer, 一并写进 `devDependencies`). 升级 dsh 后先在子模块 `pnpm update` 再 `pnpm run check`. 更早的引擎线装不上这个版本.
+引擎版本线要求 `@deepseek-ai/dsh-*` 不低于 `0.2.0-rc.1`, 且仍在 `0.4` 之前 (`peerDependencies` 写作 `>=0.2.0-rc.1 <0.4.0`; DSH 按 `includePrerelease` 匹配, 0.4.0-rc.1 满足该范围). 开发依赖跟随**当时验证过的线**: 目前钉在 `0.4.0-rc.1` 与 `@deepseek-ai/cordis ~4.3.0`、`@deepseek-ai/schemastery ^3.21.0` (`@deepseek-ai/dsh-error` 是 `dsh-typert-protocol` 的 peer, 一并写进 `devDependencies`). 升级 dsh 后先在子模块 `pnpm update` 再 `pnpm run check`. 更早的引擎线装不上这个版本.
 
 `node_modules` 是**运行时必需**的, 不要删. 构建产物把 `@deepseek-ai/schemastery`、`@deepseek-ai/dsh-llm`、`@deepseek-ai/dsh-typert-protocol` 保留为外部依赖, `link:` 安装时 Host 按插件真实路径解析 (Node 默认解析 symlink), 删掉后下一次重启或重载插件页会 `ERR_MODULE_NOT_FOUND`. 需要重置时重新 `pnpm install`.
 
